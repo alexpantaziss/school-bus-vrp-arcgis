@@ -1,9 +1,10 @@
 # School bus routing with ArcGIS Pro (VRP)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25182150.svg)](https://doi.org/10.5281/zenodo.25182150)
 
 Code, input templates and model diagram for the paper:
 
-> Pantazis, A.; Doganis, A. *GIS-Based School Bus Route Optimization with Staggered Departure Windows: Fleet, Fuel and CO₂ Trade-Offs for a Large Private School in Attica, Greece.* Applied Sciences (submitted).
+> Pantazis, A.; Doganis, A. *GIS-Based School Bus Route Optimization: Fleet, Fuel, CO₂ and Ride-Time Trade-Offs for a Large Private School in Attica, Greece.* Applied Sciences (submitted).
 
 The workflow solves the morning school bus run as a Vehicle Routing Problem with Time Windows (VRPTW) and a heterogeneous fleet, using the ArcGIS Pro Network Analyst VRP solver. It reads spreadsheets that school staff can fill in, so the routes can be re-solved for any day without programming knowledge.
 
@@ -43,7 +44,7 @@ Z = Σ_r ( F_r + c^t_r · T_r + c^d_r · D_r )
 | c^d_r, cost per km | `CostPerUnitDistance` | bus fuel consumption in L/km (L/100 km ÷ 100) |
 | D_r, route length (km) | output `TotalDistance` | |
 
-Constraints: each pick-up served once; students on a bus ≤ `Capacities`; departure between `EarliestStartTime` and `LatestStartTime`; arrival at the school within its time window (07:55 to the 08:30 bell). The solver is heuristic and does not guarantee optimal solutions.
+Constraints: each pick-up served once; students on a bus ≤ `Capacities`; departure between `EarliestStartTime` and `LatestStartTime`; arrival at the school within its time window (before the 08:30 bell, see Scenarios below). The solver is heuristic and does not guarantee optimal solutions.
 
 ## Inputs
 
@@ -75,15 +76,19 @@ CO₂ uses the IPCC 2006 default factor for diesel (2.68 kg CO₂/L). Buses with
 
 ## Scenarios in the paper
 
-| Case | Departure window (`EarliestStartTime` to `LatestStartTime`) |
-| --- | --- |
-| Existing routes | Recorded stop order, start window of 2 min per bus |
-| Scenario 1, re-sequencing | Current start time ±1 min |
-| Scenario 2, staggered departures | 06:55 to 07:30 |
+| Case | Departure window (`EarliestStartTime` to `LatestStartTime`) | Other settings |
+| --- | --- | --- |
+| Existing routes | Recorded stop order, start window of 2 min per bus | School window 08:00 to 08:35 |
+| Scenario 1, re-sequencing | Current start time ±1 min | School window 08:00 to 08:30 |
+| Scenario 2, common departure window | 06:55 to 07:30 | School window 08:00 to 08:25 |
+| Scenario 3, route-time limit | 06:55 to 07:30 | As Scenario 2, plus `MaxTotalTime` = 60 or 70 min |
+| Window sensitivity | 06:55 to 07:10, 07:20 or 07:40 | As Scenario 2 |
+
+Lessons start at 08:30. In Scenarios 2 and 3, `CostPerUnitDistance` is each bus's own fuel consumption in L per distance unit of the layer (L/m when distance units are metres).
 
 ## Citation
 
-If you use this code, please cite the paper and this repository (see `CITATION.cff`).
+If you use this code, please cite the paper and this repository: https://doi.org/10.5281/zenodo.25182150 (see also `CITATION.cff`).
 
 ## License
 
