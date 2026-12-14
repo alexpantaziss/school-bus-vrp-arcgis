@@ -1,4 +1,5 @@
 # School bus routing with ArcGIS Pro (VRP)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25182150.svg)](https://doi.org/10.5281/zenodo.25182150)
 
 Code, input templates and model diagram for the paper:
 
