@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "School bus routing with ArcGIS Pro (VRP): code and input templates"
+version: 1.0.0
+date-released: 2026-12-08
+license: MIT
+authors:
+  - family-names: Pantazis
+    given-names: Alexandros
+    email: a.pantazis@sda.gr
+  - family-names: Doganis
+    given-names: Athanasios
+keywords:
+  - school bus routing problem
+  - vehicle routing problem with time windows
+  - ArcGIS Pro
+  - ModelBuilder
+  - CO2 emissions
